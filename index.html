@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bolusani Dhanushka | CSE Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1020;
+            color: #ffffff;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(11, 16, 32, 0.95);
+            border-bottom: 1px solid #252d45;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 18px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #8b5cf6;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #8b5cf6;
+        }
+
+        /* MAIN */
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 25px;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 90vh;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #1b1835;
+            color: #a78bfa;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 70px;
+            line-height: 1;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #8b5cf6;
+        }
+
+        .hero p {
+            color: #b5bdd2;
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 13px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            border: 1px solid #3b4562;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: #8b5cf6;
+            border-color: #8b5cf6;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* HERO CARD */
+        .profile-card {
+            background: #11182b;
+            border: 1px solid #29334e;
+            border-radius: 25px;
+            padding: 30px;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #8b5cf6, #c084fc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .profile-card h2 {
+            margin-bottom: 10px;
+        }
+
+        .profile-card p {
+            color: #aeb8d0;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .stat {
+            background: #171f35;
+            padding: 18px;
+            border-radius: 15px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .stat small {
+            color: #9ca8c1;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 90px 0;
+            border-top: 1px solid #202943;
+        }
+
+        .section-title {
+            margin-bottom: 40px;
+        }
+
+        .section-title small {
+            color: #8b5cf6;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 {
+            font-size: 45px;
+            margin-top: 8px;
+        }
+
+        .section-title p {
+            color: #aeb8d0;
+            max-width: 600px;
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+
+        /* ABOUT */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .card {
+            background: #11182b;
+            border: 1px solid #29334e;
+            border-radius: 20px;
+            padding: 28px;
+        }
+
+        .card p {
+            color: #aeb8d0;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .details {
+            display: grid;
+            gap: 15px;
+        }
+
+        .detail {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding-bottom: 13px;
+            border-bottom: 1px dashed #34405c;
+        }
+
+        .detail span {
+            color: #8994ad;
+        }
+
+        /* SKILLS */
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .skill {
+            background: #11182b;
+            border: 1px solid #29334e;
+            padding: 15px 22px;
+            border-radius: 14px;
+            font-weight: bold;
+        }
+
+        .skill span {
+            color: #8b5cf6;
+            margin-right: 7px;
+        }
+
+        /* PROJECT */
+        .project {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .project-main {
+            background: linear-gradient(145deg, #191f3a, #11182b);
+            border-radius: 25px;
+            padding: 35px;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-main small {
+            color: #a78bfa;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .project-main h3 {
+            font-size: 38px;
+            margin: 15px 0;
+        }
+
+        .project-main p {
+            color: #b7c1d9;
+            line-height: 1.7;
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .tag {
+            background: rgba(255,255,255,0.08);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .project-details {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .feature {
+            background: #11182b;
+            border: 1px solid #29334e;
+            border-radius: 20px;
+            padding: 25px;
+        }
+
+        .feature h4 {
+            margin-bottom: 8px;
+        }
+
+        .feature p {
+            color: #aeb8d0;
+            line-height: 1.6;
+        }
+
+        .github-link {
+            color: #8b5cf6;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* CERTIFICATES */
+        .certificates {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .certificate {
+            background: #11182b;
+            border: 1px solid #29334e;
+            border-radius: 20px;
+            padding: 25px;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .certificate small {
+            color: #8b5cf6;
+            font-weight: bold;
+        }
+
+        .certificate h3 {
+            font-size: 19px;
+        }
+
+        .certificate p {
+            color: #8994ad;
+            font-size: 13px;
+        }
+
+        /* GOALS */
+        .goals {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .goal {
+            background: #11182b;
+            border: 1px solid #29334e;
+            border-radius: 22px;
+            padding: 30px;
+        }
+
+        .goal h3 {
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .goal p {
+            color: #aeb8d0;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            color: #8994ad;
+            border-top: 1px solid #202943;
+        }
+
+        footer a {
+            color: #8b5cf6;
+            text-decoration: none;
+        }
+
+        /* MOBILE */
+        @media (max-width: 800px) {
+
+            .hero,
+            .about-grid,
+            .project,
+            .goals {
+                grid-template-columns: 1fr;
+            }
+
+            .certificates {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero {
+                padding: 70px 0;
+            }
+
+            .hero h1 {
+                font-size: 55px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-title h2 {
+                font-size: 38px;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .container {
+                padding: 0 17px;
+            }
+
+            .certificates {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-container">
+
+            <div class="logo">
+                BD<span>.</span>
+            </div>
+
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#certificates">Certificates</a>
+                <a href="#goals">Goals</a>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <div class="container">
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div>
+
+                <div class="badge">
+                    2nd Year CSE Student · Developer
+                </div>
+
+                <h1>
+                    Hi, I'm
+                    <span>Dhanushka.</span>
+                </h1>
+
+                <p>
+                    I'm a Computer Science Engineering student who enjoys
+                    learning programming, building practical projects and
+                    exploring how technology can solve everyday problems.
+                </p>
+
+                <div class="buttons">
+
+                    <a href="#projects" class="btn btn-primary">
+                        View My Project ↓
+                    </a>
+
+                    <a href="https://github.com/dhanushka294"
+                       target="_blank"
+                       class="btn">
+                        GitHub ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="profile-card">
+
+                <div class="avatar">
+                    BD
+                </div>
+
+                <h2>
+                    Bolusani Dhanushka
+                </h2>
+
+                <p>
+                    Computer Science Engineering
+                    <br>
+                    Malla Reddy Engineering College For Women
+                </p>
+
+                <div class="stats">
+
+                    <div class="stat">
+                        <strong>2nd</strong>
+                        <small>Year</small>
+                    </div>
+
+                    <div class="stat">
+                        <strong>CSE</strong>
+                        <small>Branch</small>
+                    </div>
+
+                    <div class="stat">
+                        <strong>6+</strong>
+                        <small>Technical Skills</small>
+                    </div>
+
+                    <div class="stat">
+                        <strong>5</strong>
+                        <small>Certificate Areas</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section id="about">
+
+            <div class="section-title">
+
+                <small>01 · ABOUT</small>
+
+                <h2>
+                    A student who likes to build.
+                </h2>
+
+                <p>
+                    My portfolio is a snapshot of what I'm learning,
+                    creating and working toward during my engineering journey.
+                </p>
+
+            </div>
+
+
+            <div class="about-grid">
+
+                <div class="card">
+
+                    <p>
+                        I'm <strong>Bolusani Dhanushka</strong>, a 2nd-year
+                        CSE student at
+                        <strong>Malla Reddy Engineering College For Women</strong>.
+                    </p>
+
+                    <p>
+                        I'm developing my foundation in programming,
+                        Data Structures and Algorithms, web development
+                        and software projects.
+                    </p>
+
+                    <p>
+                        I like learning by doing — taking concepts from
+                        class and turning them into working applications.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="details">
+
+                        <div class="detail">
+                            <span>Education</span>
+                            <strong>B.Tech · CSE</strong>
+                        </div>
+
+                        <div class="detail">
+                            <span>College</span>
+                            <strong>Malla Reddy Engineering College For Women</strong>
+                        </div>
+
+                        <div class="detail">
+                            <span>Current Year</span>
+                            <strong>2nd Year</strong>
+                        </div>
+
+                        <div class="detail">
+                            <span>GitHub</span>
+                            <strong>@dhanushka294</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SKILLS -->
+        <section id="skills">
+
+            <div class="section-title">
+
+                <small>02 · SKILLS</small>
+
+                <h2>
+                    My technical skills.
+                </h2>
+
+                <p>
+                    A growing technical toolkit developed through
+                    coursework, practice and projects.
+                </p>
+
+            </div>
+
+
+            <div class="skills">
+
+                <div class="skill">
+                    <span>01</span> C
+                </div>
+
+                <div class="skill">
+                    <span>02</span> Python
+                </div>
+
+                <div class="skill">
+                    <span>03</span> Java
+                </div>
+
+                <div class="skill">
+                    <span>04</span> DSA
+                </div>
+
+                <div class="skill">
+                    <span>05</span> HTML
+                </div>
+
+                <div class="skill">
+                    <span>06</span> CSS
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECT -->
+        <section id="projects">
+
+            <div class="section-title">
+
+                <small>03 · PROJECTS</small>
+
+                <h2>
+                    What I've built.
+                </h2>
+
+                <p>
+                    A practical project reflecting my interest in
+                    Artificial Intelligence and conversational applications.
+                </p>
+
+            </div>
+
+
+            <div class="project">
+
+                <div class="project-main">
+
+                    <div>
+
+                        <small>
+                            FEATURED PROJECT
+                        </small>
+
+                        <h3>
+                            Ollama Chatbot
+                        </h3>
+
+                        <p>
+                            A local AI chatbot project built to explore
+                            conversational AI and working with language
+                            models.
+                        </p>
+
+                    </div>
+
+
+                    <div class="tags">
+
+                        <span class="tag">
+                            Python
+                        </span>
+
+                        <span class="tag">
+                            Ollama
+                        </span>
+
+                        <span class="tag">
+                            AI
+                        </span>
+
+                        <span class="tag">
+                            Chatbot
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="project-details">
+
+                    <div class="feature">
+
+                        <h4>
+                            Why I built it
+                        </h4>
+
+                        <p>
+                            To understand how AI models can be connected
+                            to an application and used for interactive
+                            conversations.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <h4>
+                            What it demonstrates
+                        </h4>
+
+                        <p>
+                            Python development, AI experimentation,
+                            local model usage and practical
+                            problem-solving.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <h4>
+                            Explore the code
+                        </h4>
+
+                        <p>
+
+                            <a
+                                href="https://github.com/dhanushka294/Ollama_chatbot"
+                                target="_blank"
+                                class="github-link">
+                                View Ollama Chatbot on GitHub →
+                            </a>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CERTIFICATES -->
+        <section id="certificates">
+
+            <div class="section-title">
+
+                <small>04 · CERTIFICATES</small>
+
+                <h2>
+                    Learning beyond the classroom.
+                </h2>
+
+                <p>
+                    Certifications and learning experiences from
+                    technology and education platforms.
+                </p>
+
+            </div>
+
+
+            <div class="certificates">
+
+                <div class="certificate">
+
+                    <small>01</small>
+
+                    <h3>Cisco</h3>
+
+                    <p>Certification</p>
+
+                </div>
+
+
+                <div class="certificate">
+
+                    <small>02</small>
+
+                    <h3>Infosys</h3>
+
+                    <p>Certification</p>
+
+                </div>
+
+
+                <div class="certificate">
+
+                    <small>03</small>
+
+                    <h3>NASSCOM</h3>
+
+                    <p>Certification</p>
+
+                </div>
+
+
+                <div class="certificate">
+
+                    <small>04</small>
+
+                    <h3>Oracle</h3>
+
+                    <p>Certification</p>
+
+                </div>
+
+
+                <div class="certificate">
+
+                    <small>05</small>
+
+                    <h3>Google Skills</h3>
+
+                    <p>Learning</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- GOALS -->
+        <section id="goals">
+
+            <div class="section-title">
+
+                <small>05 · GOALS</small>
+
+                <h2>
+                    Where I'm heading.
+                </h2>
+
+                <p>
+                    My goal is to turn my academic foundation into
+                    meaningful real-world projects.
+                </p>
+
+            </div>
+
+
+            <div class="goals">
+
+                <div class="goal">
+
+                    <h3>
+                        🚀 Build More
+                    </h3>
+
+                    <p>
+                        I want to create useful applications,
+                        especially projects that combine software
+                        development with AI and real-world
+                        problem solving.
+                    </p>
+
+                </div>
+
+
+                <div class="goal">
+
+                    <h3>
+                        📚 Keep Growing
+                    </h3>
+
+                    <p>
+                        I am focused on improving DSA, strengthening
+                        Java and Python, learning modern development
+                        practices and gaining practical experience.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        © 2026 Bolusani Dhanushka ·
+        Student Portfolio ·
+
+        <a
+            href="https://github.com/dhanushka294"
+            target="_blank">
+            GitHub
+        </a>
+
+    </footer>
+
+</body>
+</html>
